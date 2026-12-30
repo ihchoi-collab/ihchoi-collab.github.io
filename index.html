@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Inha Choi, MS/PhD student at Sejong University interested in dexterous manipulation, cross-embodiment learning, and sensing.">
   <title>Inha Choi</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body id="home">
   <nav aria-label="Main">
@@ -43,5 +43,19 @@
       <!-- Add project entries here. -->
     </section>
   </main>
+
+  <script>
+    // Scroll within the homepage without selecting a URL fragment.
+    document.querySelector('nav').addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+
+      const section = document.getElementById(link.hash.slice(1));
+      if (!section) return;
+      event.preventDefault();
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      section.scrollIntoView({ block: 'start' });
+    });
+  </script>
 </body>
 </html>

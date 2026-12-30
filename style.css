@@ -52,10 +52,11 @@ nav {
 nav a {
   color: inherit;
   padding-block: 0.875rem;
+  -webkit-tap-highlight-color: transparent;
 }
 
 nav a:hover, nav a:focus-visible {
-  color: #d04440;
+  color: var(--navy);
   text-decoration: none;
 }
 
@@ -108,6 +109,11 @@ p {
 section {
   border-top: var(--rule);
   padding: 2.5rem 0;
+}
+
+/* Only the non-interactive section boxes should have no focus outline. */
+section:target, section:focus {
+  outline: none;
 }
 
 h2 {
