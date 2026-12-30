@@ -114,11 +114,6 @@ h2 {
   font-size: 2rem;
 }
 
-/* Keep the destination visible even while all three sections fit on screen. */
-section:target h2 {
-  color: var(--blue);
-}
-
 @media (max-width: 46rem) {
   .profile {
     grid-template-columns: clamp(5rem, 26vw, 8rem) minmax(0, 1fr);
