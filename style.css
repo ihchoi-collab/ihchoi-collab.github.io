@@ -100,7 +100,7 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-p, .links {
+p {
   margin: 1.25rem 0 0;
   text-wrap: pretty;
 }
